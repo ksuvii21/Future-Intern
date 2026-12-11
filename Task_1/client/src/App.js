@@ -1,18 +1,19 @@
-import React, { useState, useEffect } from 'react';
-import './App.css';
+import React, { useState, useEffect } from 'react';import './App.css';
 import PropTypes from 'prop-types';
 import { motion } from "framer-motion";
-import { FaGraduationCap, FaCalendarAlt, FaMapMarkerAlt } from "react-icons/fa"; 
+import { FaGraduationCap, FaCalendarAlt, FaMapMarkerAlt } from "react-icons/fa";
 import Certifications from './components/Certifications';
 
 // Import assets
 // import profileImage from './assets/profile.png';
 import project1Image from './assets/project1.png';
 import project2Image from './assets/project2.png';
-import project3Image from './assets/project3.png'; 
+import project3Image from './assets/project3.png';
 import project4Image from './assets/project4.png';
 import project5Image from './assets/project5.png';
 import project6Image from './assets/project6.avif';
+import project7Image from './assets/project7.png';
+import project8Image from './assets/project8.png';
 
 //import FloatingLines from './components/FloatingLines';
 // Temporarily disabled due to build issues - using simple spinner instead
@@ -26,11 +27,21 @@ const Header = ({ isMenuOpen, onHamburgerClick, onLinkClick }) => {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
+    let ticking = false;
+
+    const update = () => {
       setIsScrolled(window.scrollY > 50);
+      ticking = false;
     };
 
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -76,15 +87,15 @@ const SectionDivider = () => (
 // Premium About Section
 // const About = () => {
 //   const [ref, isVisible] = useScrollReveal();
-  
+
 //   return (
 //     <section id="about" className="about premium-section">
 //       {/* Blur Orbs */}
 //       <div className="premium-blur-orb blue" style={{ width: '400px', height: '400px', top: '10%', left: '-10%' }} />
 //       <div className="premium-blur-orb purple" style={{ width: '300px', height: '300px', bottom: '10%', right: '-5%' }} />
-      
+
 //       <div className="container premium-section-content" ref={ref}>
-//         <motion.div 
+//         <motion.div
 //           className="section-title"
 //           initial={{ opacity: 0, y: 30 }}
 //           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -93,7 +104,7 @@ const SectionDivider = () => (
 //           <h2 className="gradient-text">About Me</h2>
 //         </motion.div>
 //         <div className="about-content">
-//           <motion.div 
+//           <motion.div
 //             className="about-img"
 //             initial={{ opacity: 0, x: -50 }}
 //             animate={isVisible ? { opacity: 1, x: 0 } : {}}
@@ -101,7 +112,7 @@ const SectionDivider = () => (
 //           >
 //             <img src={profileImage} alt="Kritika Gupta" />
 //           </motion.div>
-//           <motion.div 
+//           <motion.div
 //             className="about-text"
 //             initial={{ opacity: 0, x: 50 }}
 //             animate={isVisible ? { opacity: 1, x: 0 } : {}}
@@ -169,8 +180,10 @@ const Skills = () => {
         src={skill.badge}
         alt={skill.name}
         title={skill.name}
+        loading="lazy"
+        decoding="async"
         // Conditionally apply the fix class
-        className={`skill-logo ${requiresBackground ? 'black-icon-fix' : ''}`} 
+        className={`skill-logo ${requiresBackground ? 'black-icon-fix' : ''}`}
       />
     );
   });
@@ -191,20 +204,22 @@ const Skills = () => {
   return (
     <section id="skills" className="skills-section">
       <div className="container">
-        <motion.div 
+        <motion.div
           className="premium-section-title"
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0 }}
         >
           <h2>Skills</h2>
           <p>My Technical Toolbox</p>
         </motion.div>
-        
-        <motion.div 
+
+        <motion.div
             className="logo-loop-container premium-glass"
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
         >
           {/* First Line: Scrolls Left */}
@@ -222,58 +237,100 @@ const Skills = () => {
   );
 };
 
+
 const projectsData = [
+
+{
+  title: "AgriTrace - Smart Farm-to-Fork Traceability",
+  description:
+    "An IoT-based agricultural traceability platform using ESP32 sensors, GPS, and MQTT for real-time shipment monitoring. Features environmental tracking, offline data storage, live telemetry, and critical condition alerts through a MERN-based web platform.",
+  image: project8Image,
+  link: "https://agritrace26.netlify.app/",
+  tags: [
+    "MERN Stack",
+    "React Native",
+    "ESP32",
+    "IoT",
+    "MQTT",
+    "MongoDB",
+    "GPS",
+    "Embedded Systems"
+  ]
+},
+{
+  title: "Researcify Studio AI - AI Research Workspace",
+  description:
+    "An AI-powered research workspace to manage academic papers, projects, documents, and notes. Features AI-powered summarization, document analysis, and project-aware RAG for context-driven research assistance.",
+  image: project7Image,
+  link: "https://researcify-studio-ai.netlify.app",
+  tags: [
+    "React.js",
+    "Tailwind CSS",
+    "Node.js",
+    "Express.js",
+    "MongoDB Atlas",
+    "Ollama",
+    "AI/RAG"
+  ]
+},
   {
     title: "Sharvan Vision - AI Sign Language Translator",
-    description: "An AI-powered Indian Sign Language (ISL) translation application using real-time gesture recognition (MediaPipe & OpenCV) to bridge communication gaps. Built with Flutter, TensorFlow Lite, and Firebase.",
+    description:
+      "An AI-powered Indian Sign Language translation application using real-time gesture recognition with MediaPipe and OpenCV to bridge communication gaps.",
     image: project3Image,
     link: "https://sharvan-vision.netlify.app/",
-    tags: ["Flutter", "TensorFlow", "Firebase", "AI"]
+    tags: ["Flutter", "TensorFlow Lite", "MediaPipe", "OpenCV", "Firebase"]
   },
   {
     title: "CareerFlow.io - AI Resume & Career Ecosystem",
-    description: "A full-stack MERN application with a dynamic resume builder, an AI Career Assistant (for ATS summaries, comparisons, and cover letters), and a visual Job Application Tracker.",
+    description:
+      "A full-stack MERN application featuring a dynamic resume builder, AI-powered career assistance for ATS optimization, resume comparisons and cover letters, alongside a visual job application tracker.",
     image: project4Image,
     link: "https://careerflowio.netlify.app/",
-    tags: ["MERN Stack", "OpenAI API", "Redux"]
+    tags: ["MongoDB", "Express.js", "React.js", "Node.js", "OpenAI API", "Redux"]
   },
   {
     title: "Fansee Rebel - E-Commerce Website",
-    description: "A stylish e-commerce platform showcasing western dresses, jewelry, and accessories. Features responsive design, secure payments (placeholder), and a modern user interface.",
+    description:
+      "A stylish e-commerce platform showcasing western dresses, jewelry, and accessories. Features responsive design, product presentation, and a modern shopping interface.",
     image: project5Image,
     link: "https://fanseerebel.netlify.app/",
-    tags: ["React", "Node.js", "Stripe"]
+    tags: ["React.js", "Node.js", "Express.js", "E-Commerce", "Responsive UI"]
   },
   {
     title: "ERP Management System (MERN Stack)",
-    description: "A full-featured ERP web application to manage core business operations: Products, Customers, Suppliers, Sales/Purchase Orders, Invoices, and secure role-based access control (JWT).",
+    description:
+      "A business management application for products, customers, suppliers, sales and purchase orders, and invoices. Includes secure JWT authentication and role-based access control.",
     image: project6Image,
     link: "#projects",
-    tags: ["MERN", "JWT", "Dashboard"]
+    tags: ["MongoDB", "Express.js", "React.js", "Node.js", "JWT", "RBAC"]
   },
   {
     title: "MERN Stack Excel Analytics Platform",
-    description: "An analytics platform to upload Excel files, analyze data, and generate interactive 2D/3D charts. Features user authentication with JWT, a dynamic UI, and chart downloads.",
+    description:
+      "An analytics platform to upload Excel files, analyze datasets, and generate interactive 2D/3D charts. Features user authentication, dynamic visualizations, and chart downloads.",
     image: project1Image,
     link: "https://xlsx-analytics21.netlify.app/",
-    tags: ["React", "Chart.js", "MongoDB"]
+    tags: ["MongoDB", "Express.js", "React.js", "Node.js", "Chart.js"]
   },
   {
     title: "MERN Stack Blogging Platform",
-    description: "A full-stack blogging app where users can create, edit, and delete blogs. Includes a rich text editor, comments, likes, user authentication, and an admin dashboard for post management.",
+    description:
+      "A full-stack blogging application where users can create, edit, and delete blogs. Includes a rich text editor, comments, likes, authentication, and an admin dashboard.",
     image: project2Image,
     link: "https://writely-log.netlify.app/",
-    tags: ["React", "Express", "Rich Text"]
+    tags: ["MongoDB", "Express.js", "React.js", "Node.js", "Rich Text Editor"]
   }
 ];
 
 const Projects = () => (
   <section id="projects" className="projects-section">
     <div className="container">
-      <motion.div 
+      <motion.div
         className="premium-section-title"
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
         transition={{ duration: 0.5, delay: 0 }}
       >
         <h2>Projects</h2>
@@ -282,20 +339,21 @@ const Projects = () => (
 
       <div className="projects-grid">
         {projectsData.map((project, index) => (
-          <motion.div 
+          <motion.div
             key={index}
             className="project-card premium-glass"
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 + index * 0.05 }}
           >
             <div className="project-img-wrapper">
-              <img src={project.image} alt={project.title} className="project-img" />
+              <img src={project.image} alt={project.title} className="project-img" loading="lazy" decoding="async" width="600" height="200" />
               <div className="project-overlay">
                 <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn btn-primary">View Project</a>
               </div>
             </div>
-            
+
             <div className="project-content">
               <h3>{project.title}</h3>
               <div className="project-tags">
@@ -364,10 +422,11 @@ const experiences = [
 const Experience = () => (
   <section id="experience" className="experience-section">
     <div className="container">
-      <motion.div 
+      <motion.div
         className="premium-section-title"
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
         transition={{ duration: 0.5, delay: 0 }}
       >
         <h2>Experience</h2>
@@ -378,17 +437,18 @@ const Experience = () => (
 
       <div className="experience-grid">
         {experiences.map((exp, index) => (
-          <motion.div 
-            key={index} 
+          <motion.div
+            key={index}
             className="exp-card premium-glass"
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 + index * 0.05 }}
           >
             {/* Glow Orb */}
             <div className="exp-card-glow" />
-            
-            <img src={exp.logo} className="exp-company-logo" alt="logo" />
+
+            <img src={exp.logo} className="exp-company-logo" alt="logo" loading="lazy" decoding="async" />
 
             <h3>{exp.role}</h3>
             <p className="exp-company-name">{exp.company}</p>
@@ -460,10 +520,11 @@ const Education = () => {
   return (
     <section id="education" className="education-section">
       <div className="container">
-        <motion.div 
+        <motion.div
           className="premium-section-title"
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0 }}
         >
           <h2>Education</h2>
@@ -477,6 +538,7 @@ const Education = () => {
               className="edu-card premium-glass"
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 + index * 0.05 }}
             >
               {/* Glow Orb */}
@@ -487,7 +549,7 @@ const Education = () => {
               <div className="edu-icon">
                 <FaGraduationCap size={32} />
               </div>
-              
+
               <span className="edu-badge">{edu.institute}</span>
 
               <h3>{edu.degree}</h3>
@@ -579,17 +641,8 @@ const Footer = () => (
 );
 
 function App() {
-  const [loading, setLoading] = useState(true);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  useEffect(() => {
-    // Simulate loading for 2 seconds
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 2000);
-    return () => clearTimeout(timer);
-  }, []);
-  
   const handleHamburgerClick = () => {
     setIsMenuOpen(prevState => !prevState);
   };
@@ -610,20 +663,12 @@ function App() {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="spinner-overlay">
-        <div className="spinner"></div>
-      </div>
-    );
-  }
-
   return (
     <div className="App">
       <div className="website-background">
         <Squares />
       </div>
-      <Header 
+      <Header
         isMenuOpen={isMenuOpen}
         onHamburgerClick={handleHamburgerClick}
         onLinkClick={handleLinkClick}
@@ -643,10 +688,11 @@ function App() {
         <SectionDivider />
         <section id="certifications" className="certifications-section">
           <div className="container">
-            <motion.div 
+            <motion.div
               className="premium-section-title"
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0 }}
             >
               <h2>Certifications</h2>

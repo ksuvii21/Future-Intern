@@ -2,21 +2,42 @@ import React, { useRef, useEffect } from 'react';
 import { motion } from "framer-motion";
 import PropTypes from 'prop-types';
 import { TypeAnimation } from 'react-type-animation';
-import Squares from './components/Squares';
 import resumePdf from './assets/resume.pdf';
 import './hero-styles.css';
 
 const Hero = ({ onLinkClick }) => {
   const cardRef = useRef(null);
+  const heroRef = useRef(null);
+  const rafRef = useRef(null);
 
-  // Spotlight effect
+  // Spotlight effect - throttled with requestAnimationFrame and scoped to the hero
   useEffect(() => {
-    const move = (e) => {
-      document.documentElement.style.setProperty('--x', e.clientX + 'px');
-      document.documentElement.style.setProperty('--y', e.clientY + 'px');
+    const hero = heroRef.current;
+    if (!hero) return;
+
+    let lastX = 0;
+    let lastY = 0;
+
+    const apply = () => {
+      rafRef.current = null;
+      hero.style.setProperty('--x', lastX + 'px');
+      hero.style.setProperty('--y', lastY + 'px');
     };
-    window.addEventListener('mousemove', move);
-    return () => window.removeEventListener('mousemove', move);
+
+    const move = (e) => {
+      lastX = e.clientX;
+      lastY = e.clientY;
+      // Coalesce many mousemove events into a single style write per frame
+      if (rafRef.current === null) {
+        rafRef.current = requestAnimationFrame(apply);
+      }
+    };
+
+    window.addEventListener('mousemove', move, { passive: true });
+    return () => {
+      window.removeEventListener('mousemove', move);
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    };
   }, []);
 
   // Parallax effect for code card
@@ -47,14 +68,12 @@ const Hero = ({ onLinkClick }) => {
   };
 
   return (
-    <section id="home" className="premium-hero">
+    <section id="home" className="premium-hero" ref={heroRef}>
 
       {/* Spotlight Effect */}
       <div className="hero-spotlight" />
 
-      <div className="premium-hero-bg">
-        <Squares />
-      </div>
+      {/* Background grid is provided once by the global <Squares /> canvas in App */}
 
       {/* GLOW EFFECTS */}
       <div className="premium-hero-glow blue" />

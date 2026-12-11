@@ -1,28 +1,41 @@
 {
   "files": {
-    "main.css": "/static/css/main.7a659096.css",
-    "main.js": "/static/js/main.db392ce5.js",
+    "main.css": "/static/css/main.ece5b6b3.css",
+    "main.js": "/static/js/main.affa6879.js",
+    "static/media/AI_sashakt_certificate.png": "/static/media/AI_sashakt_certificate.4c9170dc2d571c7c27c4.png",
     "static/media/Zidio_Development_Internship_Certificate.jpg": "/static/media/Zidio_Development_Internship_Certificate.ce9cdf727c7c3ae5bdf4.jpg",
     "static/media/project5.png": "/static/media/project5.67f9aa3f42235be12cb5.png",
     "static/media/Zidio_Development_Internship_Certificate.pdf": "/static/media/Zidio_Development_Internship_Certificate.839fda7d33081acb29ae.pdf",
+    "static/media/Emerging_AI_Trends_in_Ethical_Hacking_Certificate.jpg": "/static/media/Emerging_AI_Trends_in_Ethical_Hacking_Certificate.2409e79bea834e55ca96.jpg",
     "static/media/project2.png": "/static/media/project2.9e974b2d9e8140b236a9.png",
-    "static/media/profile.png": "/static/media/profile.33ea452e577703b3739a.png",
+    "static/media/Codtech_Internship_Certificate.jpg": "/static/media/Codtech_Internship_Certificate.bfc82088c2633920364c.jpg",
     "static/media/project3.png": "/static/media/project3.1f26bc08f43f2b59a943.png",
     "static/media/project1.png": "/static/media/project1.41a9fc443dc30b61773d.png",
+    "static/media/resume.pdf": "/static/media/resume.bacc1434ef9c8372d7da.pdf",
+    "static/media/CodingClub_Certificate.png": "/static/media/CodingClub_Certificate.603b5e3c0639a24adb3f.png",
     "static/media/Future_Intens_Internship_Certificate.jpg": "/static/media/Future_Intens_Internship_Certificate.0f0a37e8fdc79bdd56f3.jpg",
     "static/media/Cognifyz_Technologies_Internship_Certificate.jpg": "/static/media/Cognifyz_Technologies_Internship_Certificate.198f7a99f8f2d5c6cd43.jpg",
     "static/media/project4.png": "/static/media/project4.60c36aa06472c8fad5c2.png",
+    "static/media/Participation Certificate_ICAT.jpg": "/static/media/Participation Certificate_ICAT.2dc4c8b2b090ce12738a.jpg",
+    "static/media/Tata_Crucible_Certificate.png": "/static/media/Tata_Crucible_Certificate.17bd76c3fb182d0fa5c8.png",
+    "static/media/Pawzz_Internship_Certificate.jpg": "/static/media/Pawzz_Internship_Certificate.770b3bfbc795317fc32d.jpg",
+    "static/media/Skybrisk_Internship_Certificate.png": "/static/media/Skybrisk_Internship_Certificate.d599ac19c582fbd725fa.png",
     "static/media/Future_Intens_Internship_Certificate.pdf": "/static/media/Future_Intens_Internship_Certificate.e9d712d938839ae9ae6a.pdf",
     "static/media/Cognifyz_Technologies_Internship_Certificate.pdf": "/static/media/Cognifyz_Technologies_Internship_Certificate.492adfa3cabdad5f48b6.pdf",
+    "static/media/project7.png": "/static/media/project7.ea2cfd6624f61f06f66d.png",
     "static/media/Certificate_InAmigos.png": "/static/media/Certificate_InAmigos.5f2aa53c0037fe5c63f4.png",
+    "static/media/project8.png": "/static/media/project8.085301940bb64813cc09.png",
+    "static/media/Certificate_SIH_Internal.jpg": "/static/media/Certificate_SIH_Internal.882e9faf26595da76bd1.jpg",
+    "static/media/Pawzz_Internship_Letter.jpg": "/static/media/Pawzz_Internship_Letter.89dcc21872317d6be272.jpg",
+    "static/media/Getting_started_with_cybersecurity_IBM_Certificate.png": "/static/media/Getting_started_with_cybersecurity_IBM_Certificate.82518580c637108a032f.png",
     "static/media/cognifyz_logo.webp": "/static/media/cognifyz_logo.1766bdaecb6ab4955ce4.webp",
     "static/media/project6.avif": "/static/media/project6.20e91082fd00c5cccdd9.avif",
     "index.html": "/index.html",
-    "main.7a659096.css.map": "/static/css/main.7a659096.css.map",
-    "main.db392ce5.js.map": "/static/js/main.db392ce5.js.map"
+    "main.ece5b6b3.css.map": "/static/css/main.ece5b6b3.css.map",
+    "main.affa6879.js.map": "/static/js/main.affa6879.js.map"
   },
   "entrypoints": [
-    "static/css/main.7a659096.css",
-    "static/js/main.db392ce5.js"
+    "static/css/main.ece5b6b3.css",
+    "static/js/main.affa6879.js"
   ]
 }

@@ -10,22 +10,31 @@ export default function Squares() {
     const ctx = canvas.getContext('2d');
 
     const mouse = { x: 0, y: 0 };
+    // Only redraw when the cursor actually moves between frames
+    let pointerMoved = false;
+    let width = 0;
+    let height = 0;
+    let isVisible = true;
 
     const resizeCanvas = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
 
-      // FIX BLUR ON HIGH DPI SCREENS
-      const dpr = window.devicePixelRatio || 1;
-      
-      // SET REAL CANVAS RESOLUTION
-      canvas.width = parent.offsetWidth * dpr;
-      canvas.height = parent.offsetHeight * dpr;
+      // Cap DPR so huge 4K/retina screens don't blow up the canvas buffer
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
-      canvas.style.width = parent.offsetWidth + "px";
-      canvas.style.height = parent.offsetHeight + "px";
+      width = parent.offsetWidth;
+      height = parent.offsetHeight;
+
+      // SET REAL CANVAS RESOLUTION
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      pointerMoved = true; // force a redraw after resize
     };
 
     resizeCanvas();
@@ -35,19 +44,34 @@ export default function Squares() {
       const rect = canvas.getBoundingClientRect();
       mouse.x = e.clientX - rect.left;
       mouse.y = e.clientY - rect.top;
+      pointerMoved = true;
     };
-    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+
+    // Stop drawing when the background is off-screen (e.g. scrolled far down/up)
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) pointerMoved = true;
+      },
+      { threshold: 0 }
+    );
+    observer.observe(canvas);
 
     const squareSize = 35; // For premium hero use
 
     let animationFrameId;
     function draw() {
-      const logicalWidth = canvas.offsetWidth;
-      const logicalHeight = canvas.offsetHeight;
-      ctx.clearRect(0, 0, logicalWidth, logicalHeight);
+      animationFrameId = requestAnimationFrame(draw);
 
-      for (let x = 0; x < logicalWidth; x += squareSize) {
-        for (let y = 0; y < logicalHeight; y += squareSize) {
+      // Skip all the heavy canvas work unless something changed
+      if (!isVisible || !pointerMoved) return;
+      pointerMoved = false;
+
+      ctx.clearRect(0, 0, width, height);
+
+      for (let x = 0; x < width; x += squareSize) {
+        for (let y = 0; y < height; y += squareSize) {
 
           const dx = mouse.x - x;
           const dy = mouse.y - y;
@@ -59,8 +83,6 @@ export default function Squares() {
           ctx.strokeRect(x, y, squareSize, squareSize);
         }
       }
-
-      animationFrameId = requestAnimationFrame(draw);
     }
 
     draw();
@@ -68,6 +90,7 @@ export default function Squares() {
     return () => {
       window.removeEventListener("resize", resizeCanvas);
       window.removeEventListener("mousemove", handleMouseMove);
+      observer.disconnect();
       cancelAnimationFrame(animationFrameId);
     };
   }, []);

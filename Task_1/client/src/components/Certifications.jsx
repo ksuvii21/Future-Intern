@@ -167,6 +167,8 @@ const Certifications = () => {
                                     src={cert.image} 
                                     alt={cert.title}
                                     className="cert-image-5"
+                                    loading="lazy"
+                                    decoding="async"
                                 />
                                 <div className="cert-overlay-5">
                                     <span>View</span>

@@ -405,6 +405,19 @@ section {
   padding: 100px 0;
 }
 
+/* Let the browser skip layout/paint for offscreen sections -> smoother scrolling */
+.skills-section,
+.projects-section,
+.experience-section,
+.education-section,
+.certifications-section,
+.contact,
+.about-section,
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
+}
+
 .section-title {
   text-align: center;
   margin-bottom: 60px;
